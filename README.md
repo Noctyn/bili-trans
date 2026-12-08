@@ -1,9 +1,30 @@
-# 哔哩哔哩评论区翻译 (Bili Trans)
+<img src="./assets/logo.svg" alt="Bili Trans" width="300" />
 
 为 B 站网页版评论区及楼中楼补上手机 APP 原生的评论翻译功能，直连 B 站官方 gRPC 翻译接口（`bilibili.main.community.reply.v1.Reply/TranslateReply`），**无需扫码登录或额外配置 API Key**。
 
 [![Direct Install](https://img.shields.io/badge/Direct%20Install-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85%E8%84%9A%E6%9C%AC-00aeec?logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/Noctyn/bili-trans/main/bili-trans.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Noctyn/bili-trans/blob/main/LICENSE)
+
+---
+
+## 预览
+
+### 翻译前 / 翻译后（APP 原生替换模式）
+在主评论与楼中楼的「回复」按钮右侧展示与手机 APP 同款的 `文A` 翻译图标；点击后原地替换为译文，按钮高亮为 `A文`，再次点击可无损切回原文。
+
+![翻译前](./docs/images/translate-before.jpg)
+
+![翻译后](./docs/images/translate-after.jpg)
+
+### 双语对照模式
+可在设置面板中切换为「双语对照」模式，同时保留原文并在下方展示带高亮标识的译文区块。
+
+![双语对照模式](./docs/images/bilingual-mode.jpg)
+
+<details>
+<summary>设置面板截图</summary>
+<p><img src="./docs/images/settings-modal.jpg" alt="Bili Trans 评论翻译设置" /></p>
+</details>
 
 ---
 
