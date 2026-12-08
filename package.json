@@ -1,0 +1,17 @@
+{
+  "name": "bili-trans",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Noctyn/bili-trans.git"
+  },
+  "description": "给 B 站网页版评论区及楼中楼添加手机 APP 原生翻译功能（支持译文切换/双语对照/目标语言选择，免扫码直连官方接口）",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "test:e2e": "python tests/e2e_patchright.py"
+  }
+}
