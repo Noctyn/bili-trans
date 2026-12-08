@@ -37,12 +37,9 @@ export const BILI_TRANS_CSS = `
   transition: color 0.15s ease, opacity 0.15s ease;
 }
 
-.bili-trans-btn:hover {
-  color: var(--brand_blue, #00aeec);
-}
-
-.bili-trans-btn.is-translated {
-  color: var(--brand_blue, #00aeec);
+.bili-trans-btn-wrap .bili-trans-btn:hover,
+.bili-trans-btn-wrap .bili-trans-btn.is-translated {
+  color: var(--theme-color, var(--brand_blue, #00aeec)) !important;
 }
 
 .bili-trans-btn.is-loading {
@@ -102,8 +99,8 @@ export const BILI_TRANS_CSS = `
   display: block;
   margin-top: 6px;
   padding: 5px 10px;
-  border-left: 2px solid rgba(0, 174, 236, 0.58);
-  background: rgba(0, 174, 236, 0.05);
+  border-left: 2px solid var(--theme-color-60, rgba(0, 174, 236, 0.58));
+  background: var(--theme-color-10, rgba(0, 174, 236, 0.05));
   border-radius: 0 6px 6px 0;
 }
 
@@ -115,8 +112,8 @@ export const BILI_TRANS_CSS = `
   font-size: 11px;
   line-height: 16px;
   font-weight: 500;
-  color: var(--brand_blue, #00aeec);
-  background: rgba(0, 174, 236, 0.12);
+  color: var(--theme-color, var(--brand_blue, #00aeec));
+  background: var(--theme-color-10, rgba(0, 174, 236, 0.12));
   vertical-align: 1px;
   user-select: none;
 }
@@ -130,14 +127,14 @@ export const BILI_TRANS_CSS = `
 }
 
 .bili-trans-link {
-  color: var(--Lb6, var(--text_link, #008ac5));
+  color: var(--theme-color, var(--Lb6, var(--text_link, #008ac5)));
   text-decoration: none;
   background-color: transparent;
   cursor: pointer;
 }
 
 .bili-trans-link:hover {
-  color: var(--brand_blue, #00aeec);
+  color: var(--theme-color, var(--brand_blue, #00aeec));
 }
 
 /* Legacy comment list compatibility */
@@ -148,26 +145,41 @@ export const BILI_TRANS_CSS = `
   color: var(--text3, #9499a0);
 }
 
-/* Dark theme adjustments */
+/* Dark theme adjustments (native Bilibili & Bilibili-Evolved body.dark) */
 html.night-mode .bili-trans-content,
 html[data-theme="dark"] .bili-trans-content,
 html.bili_dark .bili-trans-content,
-:host([dark]) .bili-trans-content {
+:host([dark]) .bili-trans-content,
+:host-context(html.night-mode) .bili-trans-content,
+:host-context(html[data-theme="dark"]) .bili-trans-content,
+:host-context(html.bili_dark) .bili-trans-content {
   color: var(--text1, #e7e9eb);
+}
+
+:host-context(body.dark) .bili-trans-content {
+  color: var(--be-color-text-content, #eee);
 }
 
 html.night-mode .bili-trans-content--bilingual,
 html[data-theme="dark"] .bili-trans-content--bilingual,
 html.bili_dark .bili-trans-content--bilingual,
-:host([dark]) .bili-trans-content--bilingual {
-  background: rgba(0, 174, 236, 0.09);
+:host([dark]) .bili-trans-content--bilingual,
+:host-context(body.dark) .bili-trans-content--bilingual,
+:host-context(html.night-mode) .bili-trans-content--bilingual,
+:host-context(html[data-theme="dark"]) .bili-trans-content--bilingual,
+:host-context(html.bili_dark) .bili-trans-content--bilingual {
+  background: var(--theme-color-10, rgba(0, 174, 236, 0.09));
 }
 
 html.night-mode .bili-trans-link,
 html[data-theme="dark"] .bili-trans-link,
 html.bili_dark .bili-trans-link,
-:host([dark]) .bili-trans-link {
-  color: var(--Lb6, #40c5f1);
+:host([dark]) .bili-trans-link,
+:host-context(body.dark) .bili-trans-link,
+:host-context(html.night-mode) .bili-trans-link,
+:host-context(html[data-theme="dark"]) .bili-trans-link,
+:host-context(html.bili_dark) .bili-trans-link {
+  color: var(--theme-color, var(--Lb6, #40c5f1));
 }
 
 @media (prefers-color-scheme: dark) {

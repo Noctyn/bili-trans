@@ -39,6 +39,7 @@
   - **显示模式**：支持「替换原文（APP 同款）」与「双语对照」两种展示方式。
   - **目标语言**：支持简体中文 (`zh-CN`)、繁體中文 (`zh-TW`)、English (`en-US`)、日本語 (`ja-JP`)、한국어 (`ko-KR`)。
 - **免授权 & 本地缓存**：直连匿名 gRPC 接口，译文按目标语言和评论 ID 缓存在本地油猴存储（默认 7 天 TTL），避免重复请求。
+- **Bilibili-Evolved 兼容**：自动适配 Bilibili-Evolved 夜间模式（`body.dark` / `dark-shadow-dom` 样式覆盖）与自定义主题色（`--theme-color`）；同时在 Bilibili-Evolved 仓库提供原生组件版本（`commentTranslate`）。
 
 ---
 

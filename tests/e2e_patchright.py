@@ -554,6 +554,42 @@ def run_e2e():
         assert opus_after and opus_after != opus_clicked['origText']
         page.screenshot(path=str(ARTIFACTS_DIR / '04_opus_translated_en.png'))
 
+        # ==========================================================
+        # 5. BILIBILI-EVOLVED DARK MODE & THEME COLOR COMPATIBILITY
+        # ==========================================================
+        print('[5] Testing Bilibili-Evolved body.dark & --theme-color compatibility...')
+        page.evaluate("""() => {
+            document.body.classList.add('dark');
+            document.documentElement.style.setProperty('--theme-color', '#ff6699');
+            document.documentElement.style.setProperty('--be-color-text-content', '#eeeeee');
+
+            const host = document.querySelector('bili-comments');
+            const t = host.shadowRoot.querySelector('bili-comment-thread-renderer');
+            const c = t.shadowRoot.querySelector('bili-comment-renderer');
+            const act = c.shadowRoot.querySelector('bili-comment-action-buttons-renderer');
+
+            // Simulate BE dark-shadow-dom.scss forcing `#aaa !important` on buttons
+            const beStyle = document.createElement('style');
+            beStyle.textContent = ':host(bili-comment-action-buttons-renderer) button { color: #aaa !important; }';
+            act.shadowRoot.appendChild(beStyle);
+        }""")
+        page.wait_for_timeout(250)
+        be_compat = page.evaluate("""() => {
+            const host = document.querySelector('bili-comments');
+            const t = host.shadowRoot.querySelector('bili-comment-thread-renderer');
+            const c = t.shadowRoot.querySelector('bili-comment-renderer');
+            const act = c.shadowRoot.querySelector('bili-comment-action-buttons-renderer');
+            const btn = act.shadowRoot.querySelector('.bili-trans-btn');
+            const tr = c.shadowRoot.querySelector('[data-bili-trans-content]');
+            return {
+                btnColor: getComputedStyle(btn).color,
+                trColor: getComputedStyle(tr).color,
+            };
+        }""")
+        print('  BE dark-mode compat:', be_compat)
+        assert be_compat['btnColor'] == 'rgb(255, 102, 153)', f'Expected --theme-color #ff6699 on active btn, got {be_compat}'
+        assert be_compat['trColor'] == 'rgb(238, 238, 238)', f'Expected --be-color-text-content #eee, got {be_compat}'
+
         print('Page runtime errors:', page_errors)
         assert len(page_errors) == 0, f'Unexpected page errors: {page_errors}'
         browser.close()

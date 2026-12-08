@@ -26,7 +26,8 @@ import {
 } from '../src/core/hydration.js';
 import { extractReplyPrefix, renderTranslatedContent } from '../src/ui/richText.js';
 import { createTranslateIcon, createOriginalIcon, createLoadingIcon } from '../src/ui/icons.js';
-import { parseColorLuminance } from '../src/ui/settingsModal.js';
+import { BILI_TRANS_CSS } from '../src/ui/styles.js';
+import { parseColorLuminance, isBiliDarkTheme } from '../src/ui/settingsModal.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -310,6 +311,22 @@ test('parseColorLuminance distinguishes light, dark, and transparent colors', ()
   assert.ok(parseColorLuminance('#ffffff') > 250);
   assert.ok(parseColorLuminance('#17181a') < 40);
   assert.equal(parseColorLuminance('rgba(0, 0, 0, 0)'), null);
+});
+
+test('Bilibili-Evolved dark mode and theme-color compatibility', () => {
+  assert.ok(BILI_TRANS_CSS.includes(':host-context(body.dark) .bili-trans-content'));
+  assert.ok(BILI_TRANS_CSS.includes('var(--theme-color, var(--brand_blue, #00aeec)) !important'));
+
+  const prevDoc = globalThis.document;
+  globalThis.document = {
+    body: { classList: { contains: (cls) => cls === 'dark' } },
+    documentElement: null,
+  };
+  try {
+    assert.equal(isBiliDarkTheme(), true);
+  } finally {
+    globalThis.document = prevDoc;
+  }
 });
 
 test('built bili-trans.user.js has valid UserScript metadata and parses cleanly', () => {

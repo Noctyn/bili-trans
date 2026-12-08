@@ -55,6 +55,9 @@ export function parseColorLuminance(colorStr) {
 }
 
 export function isBiliDarkTheme() {
+  if (typeof document !== 'undefined' && document.body?.classList?.contains('dark')) {
+    return true;
+  }
   const html = typeof document !== 'undefined' ? document.documentElement : null;
   if (html) {
     if (
@@ -335,6 +338,16 @@ export function openSettingsModal(opts = {}) {
   const backdrop = document.createElement('div');
   backdrop.className = 'backdrop';
   backdrop.setAttribute('data-theme', isBiliDarkTheme() ? 'dark' : 'light');
+  try {
+    const themeColor = getComputedStyle(document.documentElement)
+      .getPropertyValue('--theme-color')
+      .trim();
+    if (themeColor) {
+      backdrop.style.setProperty('--brand', themeColor);
+    }
+  } catch {
+    // ignore
+  }
   const panel = document.createElement('div');
   panel.className = 'panel';
   backdrop.appendChild(panel);
